@@ -5,7 +5,7 @@
   "max_steps": 4,
   "base_url": "https://ollama.com/v1",
   "api_key_env": "OLLAMA_API_KEY",
-  "price_input_per_1m_usd": 0.15,
-  "price_output_per_1m_usd": 0.6,
+  "price_input_per_1m_usd": 0.14,
+  "price_output_per_1m_usd": 0.4,
   "max_cost_usd": 0.05
 }
