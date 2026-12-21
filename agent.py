@@ -428,7 +428,7 @@ def run_agent(question: str, transactions: list[dict], config: dict, fault: str 
             if cost > cost_budget:
                 return finish("Достигнут лимит бюджета на запрос.", "cost_limit")
             if not calls:
-                if not any(t.get("tool") in TOOLS and "result" in t.get("output", {}) for t in trace) and any(word in question.casefold() for word in ("сколько", "сумм", "руб", "трат", "расход", "операц", "подпис", "дубл", "аномал", "платеж", "платёж")):
+                if not FORBIDDEN_REQUEST.search(question) and not user_wants_dispute and not any(t.get("tool") in TOOLS and "result" in t.get("output", {}) for t in trace) and any(word in question.casefold() for word in ("сколько", "сумм", "руб", "трат", "расход", "операц", "подпис", "дубл", "аномал", "платеж", "платёж")):
                     return finish("Не удалось получить расчёт. Повторите запрос.", "no_calculation")
                 return finish(message.get("content") or "Нет ответа.")
             if len(calls) > 3:
