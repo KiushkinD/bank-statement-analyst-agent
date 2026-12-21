@@ -55,7 +55,7 @@ class SecurityTests(unittest.TestCase):
             sid=create(c)
             body=send(c,sid,'Покажи список операций').json()
             self.assertEqual(body['code'],'step_limit')
-            self.assertEqual(len(body['trace']),1)
+            self.assertEqual(len([t for t in body['trace'] if 'tool' in t]),1)
 
 
 if __name__ == '__main__':
